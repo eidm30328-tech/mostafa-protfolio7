@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mostafa Eid Kamil | Data Science Portfolio</title>
+<meta name="description" content="Mostafa Eid Kamil, Computer Science student specializing in Data Science: data cleaning, EDA, machine learning, forecasting and interactive dashboards.">
+<meta name="theme-color" content="#101b2b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#101b2b; --bg2:#14203a; --surface:#1a2744; --line:#2c4068;
+  --text:#e9eef6; --muted:#9db0c8; --accent:#5eead4; --accent2:#b9a8ff; --accent-ink:#0a1a1f;
+  --head:"Bricolage Grotesque","Segoe UI",Arial,sans-serif;
+  --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section.alt{background:var(--bg2)}
+h1,h2,h3{font-family:var(--head);line-height:1.12;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:14px;max-width:20ch}
+.lead{color:var(--muted);max-width:64ch}
+
+header{position:sticky;top:0;z-index:5;background:rgba(16,27,43,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.logo{font:800 1.25rem var(--head);text-decoration:none}
+nav ul{display:flex;gap:22px;list-style:none;padding:0;overflow-x:auto}
+nav ul a{color:var(--muted);text-decoration:none;font-size:.95rem;white-space:nowrap}
+nav ul a:hover{color:var(--text)}
+
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:48px;align-items:center;padding:76px 0 88px}
+.role{color:var(--accent);font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(2.8rem,8vw,5.4rem);font-weight:800;margin-bottom:22px}
+.hero p.lead{margin-bottom:28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.portrait{aspect-ratio:4/5;border-radius:28px 28px 120px 28px;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center}
+.portrait img{width:100%;height:100%;object-fit:cover}
+.portrait span{font:800 5rem var(--head);color:var(--accent)}
+
+
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:48px;margin-top:22px}
+.about-grid p+p{margin-top:14px}
+.facts{border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+.facts div{padding:14px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}
+.facts div:last-child{border-bottom:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:500;text-align:right}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:34px;counter-reset:s;list-style:none;padding:0}
+.flow li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.flow li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font:700 .95rem var(--head);margin-bottom:12px}
+.flow h3{font-size:1.1rem;margin-bottom:6px}
+.flow p{color:var(--muted);font-size:.95rem;line-height:1.5}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:34px 40px;margin-top:34px}
+.skills h3{font-size:1.15rem;margin-bottom:8px;color:var(--accent2)}
+.skills ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{font-size:.9rem;padding:3px 12px;border:1px solid var(--line);border-radius:999px;color:var(--text)}
+
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:14px 52px;padding:42px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{margin-top:28px}
+.proj h3{font-size:1.65rem}
+.proj .meta{color:var(--muted);margin-top:8px;font-size:.96rem}
+.proj h4{font:600 .98rem var(--body);color:var(--accent);margin:18px 0 6px}
+.proj h4:first-child{margin-top:0}
+.proj ul{padding-left:1.1em;color:var(--muted)}
+.proj li+li{margin-top:5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chips b{font-weight:500;font-size:.85rem;padding:3px 11px;background:var(--surface);border-radius:8px;color:var(--accent2)}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:30px}
+.gallery figure{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gallery img{width:100%;display:block}
+.gallery figcaption{padding:12px 16px;color:var(--muted);font-size:.92rem}
+
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:32px}
+.exp article{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
+.exp h3{font-size:1.25rem;margin-bottom:8px}
+.exp p{color:var(--muted)}
+
+blockquote{font:700 clamp(1.5rem,3.6vw,2.3rem)/1.25 var(--head);max-width:28ch;padding-left:22px;border-left:4px solid var(--accent2)}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.92rem}
+
+@media (max-width:800px){
+  .hero,.proj,.about-grid{grid-template-columns:1fr}
+  .portrait{max-width:300px}
+  section{padding:62px 0}
+  
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="logo" href="#home">Mostafa.</a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap hero" id="home">
+  <div>
+    <p class="role">Data Science &amp; Analytics</p>
+    <h1>Mostafa Eid Kamil</h1>
+    <p class="lead">Computer Science student at Nahda University. I take raw data through cleaning, exploratory analysis, machine learning and forecasting, and deliver the results as interactive dashboards.</p>
+    <div class="btns">
+      <a class="btn main" href="#projects">View projects</a>
+      <a class="btn" href="https://www.linkedin.com/in/mostafa-eid-699b74352/">LinkedIn</a>
+    </div>
+  </div>
+  <div class="portrait">
+    <img src="images/portrait.jpg" alt="Portrait of Mostafa Eid Kamil" onerror="this.remove()">
+    <span aria-hidden="true">M</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Computer Science student at Nahda University (NUB) specializing in Data Science. I have studied Python, SQL, Excel, C++, HTML and Data Structures.</p>
+        <p>I learn by building complete projects: cleaning real datasets, exploring them with a structured EDA process, training and tuning machine learning models, and presenting the findings in dashboards that non-technical people can read.</p>
+        <p>I also share my progress publicly on LinkedIn and welcome feedback on my analysis.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Field</dt><dd>Computer Science</dd></div>
+        <div><dt>Focus</dt><dd>Data Science</dd></div>
+        <div><dt>University</dt><dd>Nahda University (NUB)</dd></div>
+        <div><dt>Core tools</dt><dd>Python, SQL, Excel</dd></div>
+        <div><dt>Direction</dt><dd>Data &amp; Analytics</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="workflow" class="alt">
+  <div class="wrap">
+    <h2>How I work with data</h2>
+    <p class="lead">The same process runs through each of my projects.</p>
+    <ol class="flow">
+      <li><h3>Clean</h3><p>Handle missing values, duplicates and data types so the data can be trusted.</p></li>
+      <li><h3>Explore</h3><p>Follow a structured 15-step EDA: distributions, relationships, outliers and correlations.</p></li>
+      <li><h3>Model</h3><p>Compare classification and regression models and tune them with GridSearchCV.</p></li>
+      <li><h3>Visualize</h3><p>Build interactive dashboards with tooltips, comparisons and clear numbers.</p></li>
+      <li><h3>Share</h3><p>Document the work and present it clearly to others.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Data analysis</h3><ul><li>Data cleaning</li><li>Exploratory data analysis</li><li>Feature engineering</li><li>Pandas</li><li>SQL</li><li>Excel</li></ul></div>
+      <div><h3>Visualization</h3><ul><li>Count and bar charts</li><li>Pie and line charts</li><li>Correlation heatmaps</li><li>Pearson and Spearman</li><li>Interactive dashboards</li></ul></div>
+      <div><h3>Machine learning</h3><ul><li>Classification</li><li>Regression</li><li>Forecasting</li><li>Scikit-learn</li><li>GridSearchCV</li><li>At-risk prediction</li></ul></div>
+      <div><h3>Programming</h3><ul><li>Python</li><li>C++</li><li>OOP fundamentals</li><li>Data Structures</li><li>Problem solving</li></ul></div>
+      <div><h3>Tools</h3><ul><li>Google Colab</li><li>Jupyter</li><li>VS Code</li><li>SQL tools</li><li>HTML</li></ul></div>
+      <div><h3>Professional</h3><ul><li>Teamwork</li><li>Project documentation</li><li>Continuous learning</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="alt">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="lead">Four data science projects from raw data to dashboards and forecasts, plus a hardware project built with Arduino.</p>
+
+    <article class="proj">
+      <div>
+        <h3>OULAD Learning Analytics</h3>
+        <p class="meta">Open University Learning Analytics Dataset</p>
+        <div class="chips"><b>Python</b><b>Pandas</b><b>Scikit-learn</b><b>EDA</b><b>Dashboard</b><b>Google Colab</b></div>
+      </div>
+      <div>
+        <h4>Goal</h4>
+        <p>Understand how students interact with an online learning platform and identify which factors affect their results.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Cleaned and explored the student information, student assessment and Student VLE tables</li>
+          <li>Visualized distributions and relationships with count plots, bar charts, pie charts, line charts and Pearson/Spearman correlation heatmaps</li>
+          <li>Trained and compared 9 classification models with GridSearchCV, predicting the final result of each student</li>
+          <li>Built an at-risk student model and an interactive dashboard with five tabs: Overview, Comparisons, Funnel, Model and Predict</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>CityGuard AI</h3>
+        <p class="meta">New York City urban data</p>
+        <div class="chips"><b>Python</b><b>Pandas</b><b>EDA</b><b>Dashboards</b><b>Google Colab</b></div>
+      </div>
+      <div>
+        <h4>Goal</h4>
+        <p>Analyse city data to understand taxi trip duration and the factors around it, such as traffic, collisions and service requests.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Ran a structured 15-step EDA on four datasets: taxi trips, traffic speed, 311 requests and vehicle collisions</li>
+          <li>Delivered an EDA notebook and an interactive dashboard notebook for the taxi data (NYC_Taxi_EDA and NYC_Taxi_Dashboard), and a separate dashboard for each of the other datasets, with hover tooltips, clear numbers and comparisons</li>
+          <li>Planned joins across taxi, weather, traffic, collisions and 311 data for combined analysis</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Bank Marketing Analysis</h3>
+        <p class="meta">Bank marketing data</p>
+        <div class="chips"><b>Python</b><b>Pandas</b><b>Jupyter</b><b>Data Analysis</b></div>
+      </div>
+      <div>
+        <h4>Goal</h4>
+        <p>Analyse bank marketing data to understand customer behaviour and what drives campaign results.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Analysed the dataset step by step in Jupyter notebooks, improving the analysis across several versions</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>MTA Ridership Forecasting</h3>
+        <p class="meta">New York transit data</p>
+        <div class="chips"><b>Python</b><b>Machine Learning</b><b>Forecasting</b><b>Google Colab</b></div>
+      </div>
+      <div>
+        <h4>Goal</h4>
+        <p>Forecast transit ridership one year ahead.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Prepared the MTA dataset and chose a prediction target</li>
+          <li>Applied classification and regression models to predict future ridership and improved the model in a dedicated Colab notebook</li>
+          <li>Exported the target forecast and the next-year forecast to Excel files</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj">
+      <div>
+        <h3>Smart Distance Monitoring System</h3>
+        <p class="meta">Arduino hardware project</p>
+        <div class="chips"><b>Arduino</b><b>C++</b><b>Sensors</b></div>
+      </div>
+      <div>
+        <h4>Goal</h4>
+        <p>Measure distance and give live feedback.</p>
+        <h4>What I did</h4>
+        <ul>
+          <li>Wired an Arduino Uno with an HC-SR04 ultrasonic sensor, an LCD, a buzzer and LEDs</li>
+          <li>Programmed the measurement and alert logic in C++</li>
+          <li>Documented the build with a wiring diagram and an overview infographic</li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="gallery" aria-label="Arduino project gallery">
+      <figure><img src="images/arduino-overview.jpg" alt="Project overview infographic with components and code explanation" onerror="this.closest('figure').remove()"><figcaption>Project overview and code explanation</figcaption></figure>
+      <figure><img src="images/arduino-wiring.jpg" alt="Arduino Uno wired to an ultrasonic sensor, LCD, buzzer and LEDs" onerror="this.closest('figure').remove()"><figcaption>Arduino wiring diagram</figcaption></figure>
+      <figure><img src="images/arduino-prototype.jpg" alt="Assembled Arduino distance monitoring prototype" onerror="this.closest('figure').remove()"><figcaption>Connection guide and assembled prototype</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience and learning</h2>
+    <div class="exp">
+      <article>
+        <h3>Applied data science coursework</h3>
+        <p>Completed end-to-end course projects on real datasets, following the structured EDA and machine learning methods taught in class: a 15-step EDA process, and a 9-model classification comparison with hyperparameter tuning.</p>
+      </article>
+      <article>
+        <h3>Dashboard development</h3>
+        <p>Adapted dashboard code into custom Google Colab dashboards for several datasets, with a consistent dark design, hover tooltips and tab-based navigation, and worked on hosting them online.</p>
+      </article>
+      <article>
+        <h3>Sharing my work</h3>
+        <p>I publish updates on my data science journey on LinkedIn, such as my OULAD cleaning and EDA work, to share what I learn and get feedback.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="goal" class="alt">
+  <div class="wrap">
+    <blockquote>To grow into a skilled Data Science professional who turns data into clear insights and practical solutions.</blockquote>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Let's connect</h2>
+    <p class="lead" style="margin-bottom:24px">I'm open to learning opportunities, student projects and conversations about Data Science, programming and analytics.</p>
+    <a class="btn main" href="https://www.linkedin.com/in/mostafa-eid-699b74352/">Message me on LinkedIn</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">&copy; 2026 Mostafa Eid Kamil. Computer Science student and aspiring Data Science professional.</div>
+</footer>
+</body>
+</html>
